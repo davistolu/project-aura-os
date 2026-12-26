@@ -34,7 +34,7 @@ in
   };
 
   config = lib.mkMerge [
-    { aura.features = lib.mapAttrs (_: lib.mkDefault) saved; }
+    { aura.features = lib.mapAttrs (_: lib.mkOverride 900) saved; }
 
     (lib.mkIf cfg.office {
       environment.systemPackages = [
@@ -93,7 +93,7 @@ in
     (lib.mkIf cfg.nvidia {
       nixpkgs.config.allowUnfree = true;
       services.xserver.videoDrivers = [ "nvidia" ];
-      hardware.nvidia.open = lib.mkDefault true;
+      hardware.nvidia.open = lib.mkOverride 900 true;
     })
 
     (lib.mkIf cfg.auto-update {

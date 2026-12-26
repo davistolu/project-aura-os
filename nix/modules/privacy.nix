@@ -25,7 +25,7 @@
       scanRandMacAddress = true;
       # A different address for each network, but a steady one within it, so that
       # hotel and campus sign-ins still work.
-      macAddress = lib.mkDefault "stable-ssid";
+      macAddress = lib.mkOverride 900 "stable-ssid";
     };
     plugins = [ pkgs.networkmanager-openvpn ];
     settings.connection."ipv6.ip6-privacy" = 2;
@@ -35,8 +35,8 @@
     enable = true;
     # "opportunistic" encrypts whenever the DNS server can, and never breaks a network that can't.
     settings.Resolve = {
-      DNSOverTLS = lib.mkDefault "opportunistic";
-      LLMNR = lib.mkDefault "false"; # it announces the names you look up to the local network
+      DNSOverTLS = lib.mkOverride 900 "opportunistic";
+      LLMNR = lib.mkOverride 900 "false"; # it announces the names you look up to the local network
     };
   };
 

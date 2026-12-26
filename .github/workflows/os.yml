@@ -15,6 +15,11 @@ concurrency:
 permissions:
   contents: read
 
+# Everything also goes to a log, so that a failure can be shown on the run's public page.
+defaults:
+  run:
+    shell: bash -eo pipefail {0}
+
 env:
   NIX_CONFIG: |
     experimental-features = nix-command flakes
@@ -42,14 +47,24 @@ jobs:
       - uses: cachix/install-nix-action@v31
       - name: Every configuration evaluates
         run: |
-          nix eval --raw ./nix#nixosConfigurations.aura.config.system.build.toplevel.drvPath; echo
-          nix eval --raw ./nix#nixosConfigurations.live.config.system.build.toplevel.drvPath; echo
-          nix build -L --no-link ./nix#checks.x86_64-linux.features
+          exec > >(tee -a job.log) 2>&1
+          failed=0
+          for system in aura live; do
+            echo "== $system"
+            nix eval --raw ./nix#nixosConfigurations.$system.config.system.build.toplevel.drvPath || failed=1
+            echo
+          done
+          echo "== every feature on"
+          nix build -L --no-link ./nix#checks.x86_64-linux.features || failed=1
+          exit $failed
       - name: The installer writes correct settings
         run: |
           nixpkgs=$(nix flake archive --json ./nix | jq -r .inputs.nixpkgs.path)
           python3 nix/tests/test_installer.py \
-            "$nixpkgs/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py"
+            "$nixpkgs/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py" 2>&1 | tee -a job.log
+      - name: Show what went wrong
+        if: failure()
+        run: python3 nix/tests/show_failure.py job.log
       - uses: actions/upload-artifact@v4
         with:
           name: flake-lock
@@ -64,7 +79,10 @@ jobs:
       - uses: cachix/install-nix-action@v31
       - name: Allow hardware virtualisation
         run: sudo chmod 666 /dev/kvm
-      - run: nix build -L ./nix#checks.x86_64-linux.desktop --out-link result
+      - run: nix build -L ./nix#checks.x86_64-linux.desktop --out-link result 2>&1 | tee -a job.log
+      - name: Show what went wrong
+        if: failure()
+        run: python3 nix/tests/show_failure.py job.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -86,7 +104,7 @@ jobs:
       - uses: cachix/install-nix-action@v31
       - name: Build the image
         run: |
-          nix build -L ./nix#iso --out-link result-iso
+          nix build -L ./nix#iso --out-link result-iso 2>&1 | tee -a job.log
           mkdir -p out && cp -L result-iso/iso/*.iso out/
           (cd out && sha256sum *.iso | tee SHA256SUMS && ls -lh)
       - uses: actions/upload-artifact@v4
@@ -100,7 +118,10 @@ jobs:
           sudo chmod 666 /dev/kvm
           sudo apt-get update -q
           sudo apt-get install -yq --no-install-recommends qemu-system-x86 qemu-utils ovmf sshpass p7zip-full
-          python3 nix/tests/end_to_end.py out/*.iso e2e
+          python3 nix/tests/end_to_end.py out/*.iso e2e 2>&1 | tee -a job.log
+      - name: Show what went wrong
+        if: failure()
+        run: python3 nix/tests/show_failure.py job.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:

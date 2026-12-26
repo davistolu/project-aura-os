@@ -20,7 +20,7 @@
   '';
 
   # The app store: Flathub apps through Discover.
-  services.flatpak.enable = lib.mkDefault true;
+  services.flatpak.enable = lib.mkOverride 900 true;
   systemd.services.aura-flathub = lib.mkIf config.services.flatpak.enable {
     description = "Add the Flathub app store";
     wantedBy = [ "multi-user.target" ];
@@ -41,8 +41,8 @@
     '';
   };
 
-  programs.partition-manager.enable = lib.mkDefault true;
-  programs.kde-pim.enable = lib.mkDefault false;
+  programs.partition-manager.enable = lib.mkOverride 900 true;
+  programs.kde-pim.enable = lib.mkOverride 900 false;
 
   # Files, settings, terminal, screenshots, archives, photos, documents, music, text editor
   # and task manager come with Plasma; these fill the rest of an everyday computer.

@@ -12,19 +12,19 @@ in
   boot = {
     kernel.sysctl = {
       # Hide kernel internals from ordinary programs, and close old attack routes.
-      "kernel.kptr_restrict" = lib.mkDefault 2;
-      "kernel.dmesg_restrict" = lib.mkDefault 1;
-      "kernel.unprivileged_bpf_disabled" = lib.mkDefault 1;
-      "net.core.bpf_jit_harden" = lib.mkDefault 2;
-      "kernel.yama.ptrace_scope" = lib.mkDefault 1;
-      "kernel.kexec_load_disabled" = lib.mkDefault 1;
-      "fs.protected_fifos" = lib.mkDefault 2;
-      "fs.protected_regular" = lib.mkDefault 2;
-      "net.ipv4.conf.all.accept_redirects" = lib.mkDefault 0;
-      "net.ipv4.conf.default.accept_redirects" = lib.mkDefault 0;
-      "net.ipv6.conf.all.accept_redirects" = lib.mkDefault 0;
-      "net.ipv6.conf.default.accept_redirects" = lib.mkDefault 0;
-      "net.ipv4.conf.all.send_redirects" = lib.mkDefault 0;
+      "kernel.kptr_restrict" = lib.mkOverride 900 2;
+      "kernel.dmesg_restrict" = lib.mkOverride 900 1;
+      "kernel.unprivileged_bpf_disabled" = lib.mkOverride 900 1;
+      "net.core.bpf_jit_harden" = lib.mkOverride 900 2;
+      "kernel.yama.ptrace_scope" = lib.mkOverride 900 1;
+      "kernel.kexec_load_disabled" = lib.mkOverride 900 1;
+      "fs.protected_fifos" = lib.mkOverride 900 2;
+      "fs.protected_regular" = lib.mkOverride 900 2;
+      "net.ipv4.conf.all.accept_redirects" = lib.mkOverride 900 0;
+      "net.ipv4.conf.default.accept_redirects" = lib.mkOverride 900 0;
+      "net.ipv6.conf.all.accept_redirects" = lib.mkOverride 900 0;
+      "net.ipv6.conf.default.accept_redirects" = lib.mkOverride 900 0;
+      "net.ipv4.conf.all.send_redirects" = lib.mkOverride 900 0;
     };
     # Network protocols almost nobody uses and that keep having security holes.
     blacklistedKernelModules = [
@@ -35,14 +35,14 @@ in
     ];
     # Read Windows disks, as well as everything Linux.
     supportedFilesystems = [ "ntfs" ];
-    tmp.cleanOnBoot = lib.mkDefault true;
+    tmp.cleanOnBoot = lib.mkOverride 900 true;
     plymouth = {
-      enable = lib.mkDefault true;
+      enable = lib.mkOverride 900 true;
       logo = "${branding}/share/icons/hicolor/48x48/apps/aura.png";
     };
     loader.grub = {
       splashImage = "${branding}/share/aura/boot.png";
-      backgroundColor = lib.mkDefault "#0b1a18";
+      backgroundColor = lib.mkOverride 900 "#0b1a18";
     };
     kernelParams = [
       "quiet"
@@ -50,7 +50,7 @@ in
     ];
   };
 
-  security.apparmor.enable = lib.mkDefault true;
+  security.apparmor.enable = lib.mkOverride 900 true;
 
   nix = {
     settings = {
@@ -58,25 +58,25 @@ in
         "nix-command"
         "flakes"
       ];
-      auto-optimise-store = lib.mkDefault true;
+      auto-optimise-store = lib.mkOverride 900 true;
     };
     # Updates and rebuilds should never make the desktop stutter.
-    daemonCPUSchedPolicy = lib.mkDefault "idle";
-    daemonIOSchedClass = lib.mkDefault "idle";
+    daemonCPUSchedPolicy = lib.mkOverride 900 "idle";
+    daemonIOSchedClass = lib.mkOverride 900 "idle";
   };
 
-  zramSwap.enable = lib.mkDefault true;
-  services.fstrim.enable = lib.mkDefault true;
-  services.smartd.enable = lib.mkDefault false;
+  zramSwap.enable = lib.mkOverride 900 true;
+  services.fstrim.enable = lib.mkOverride 900 true;
+  services.smartd.enable = lib.mkOverride 900 false;
 
   networking.networkmanager.enable = true;
 
-  services.printing.enable = lib.mkDefault true;
+  services.printing.enable = lib.mkOverride 900 true;
   services.avahi = {
-    enable = lib.mkDefault true;
-    nssmdns4 = lib.mkDefault true;
-    openFirewall = lib.mkDefault false; # finds printers, without announcing this computer
-    publish.enable = lib.mkDefault false;
+    enable = lib.mkOverride 900 true;
+    nssmdns4 = lib.mkOverride 900 true;
+    openFirewall = lib.mkOverride 900 false; # finds printers, without announcing this computer
+    publish.enable = lib.mkOverride 900 false;
   };
 
   environment.systemPackages = [
