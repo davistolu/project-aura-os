@@ -1,5 +1,7 @@
 # PROJECT AURA Release Gates & Performance Budgets
 
+> This page describes the earlier Windows prototype (`aura.py`), not the AURA operating system. See the [README](../README.md).
+
 To ensure high reliability, predictable resource consumption, and rock-solid stability, every release of PROJECT AURA must pass the following release gates.
 
 ## 1. Measurable Performance Budgets

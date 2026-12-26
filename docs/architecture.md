@@ -1,5 +1,7 @@
 # PROJECT AURA Master Architecture Specification
 
+> This page describes the earlier Windows prototype (`aura.py`), not the AURA operating system. See the [README](../README.md).
+
 ## 1. Executive Summary & Product Vision
 PROJECT AURA is a Linux-native personal computing platform designed from first principles with an integrated AI runtime (**JARVIS**), a custom Wayland desktop shell, native Windows application compatibility through curated Wine/Proton/KVM profiles, and a declarative, reproducible operating system foundation based on NixOS.
 

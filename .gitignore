@@ -11,3 +11,9 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 Thumbs.db
+
+# Built images and virtual machine disks
+result
+result-*
+aura-test-*
+e2e/

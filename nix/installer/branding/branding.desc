@@ -1,0 +1,44 @@
+---
+componentName: aura
+
+welcomeStyleCalamares: false
+welcomeExpandingLogo: false
+windowExpanding: normal
+windowSize: 900px,600px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+
+strings:
+    productName: AURA
+    shortProductName: AURA
+    version:
+    shortVersion:
+    versionedName: AURA
+    shortVersionedName: AURA
+    bootloaderEntryName: AURA
+    productUrl: https://github.com/davistolu/project-aura-os
+    supportUrl: https://github.com/davistolu/project-aura-os/issues
+    knownIssuesUrl:
+    releaseNotesUrl:
+    donateUrl:
+
+images:
+    productIcon: "aura.png"
+    productLogo: "aura.png"
+    productWelcome: "aura.png"
+
+style:
+    SidebarBackground: "#0f211d"
+    SidebarText: "#d6e4df"
+    SidebarTextCurrent: "#0b0f0e"
+    SidebarBackgroundCurrent: "#2fbf9b"
+
+slideshow: "show.qml"
+slideshowAPI: 2
+
+# Installation logs can contain personal details, so they are never uploaded.
+uploadServer:
+    type: "none"
+    url: ""
+    sizeLimit: 0

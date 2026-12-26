@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aura-os"
+version = "1.0.0"
+description = "AURA system tool and personal home"
+requires-python = ">=3.11"
+dependencies = ["anthropic", "pillow"]
+
+[project.scripts]
+aura = "aura_os.cli:main"
+aura-home = "aura_os.window:main"
+
+[tool.setuptools]
+packages = ["aura_os"]
+
+[tool.setuptools.package-data]
+aura_os = ["web/*"]
