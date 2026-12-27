@@ -1,43 +1,42 @@
-{ config, pkgs, lib, ... }:
-
+# An example of an installed AURA system, much like the one the installer writes.
+# On a real computer this is /etc/nixos/configuration.nix, next to the `aura` folder.
+{ ... }:
 {
-  # 1. System Boot and Kernel
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  imports = [ ./modules ];
 
-  networking.hostName = "aura-station";
-  networking.networkmanager.enable = true;
+  # On a real computer, `nixos-generate-config` finds these.
+  fileSystems."/" = {
+    device = "/dev/disk/by-label/aura";
+    fsType = "ext4";
+  };
+  fileSystems."/boot/efi" = {
+    device = "/dev/disk/by-label/EFI";
+    fsType = "vfat";
+  };
 
-  # 2. Hardened Base Services
-  services.dbus.enable = true;
-  services.pipewire = {
+  boot.loader.grub = {
     enable = true;
-    alsa.enable = true;
-    pulse.enable = true;
+    device = "nodev";
+    efiSupport = true;
+    useOSProber = true;
+    configurationLimit = 10;
+  };
+  boot.loader.efi = {
+    canTouchEfiVariables = true;
+    efiSysMountPoint = "/boot/efi";
   };
 
-  # 3. Memory and IO Tuning
-  zramSwap.enable = true;
+  networking.hostName = "aura";
 
-  # 4. Base packages for AURA developers
-  environment.systemPackages = with pkgs; [
-    git
-    curl
-    wget
-    alacritty
-    htop
-    neovim
-    podman
-    vulkan-tools
-    mesa-demos
-  ];
-
-  # 5. User accounts & security
-  users.users.aura = {
+  users.users.me = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" "video" "audio" "podman" ];
+    description = "Me";
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
+    # Set yours with `passwd`.
   };
 
-  system.stateVersion = "24.05";
+  system.stateVersion = "26.11";
 }

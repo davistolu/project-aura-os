@@ -1,5 +1,7 @@
 # PROJECT AURA Security Model & AI Trust Boundary
 
+> This page describes the earlier Windows prototype (`aura.py`), not the AURA operating system. See the [README](../README.md).
+
 ## 1. Threat Model & Security Principles
 
 PROJECT AURA operates under a zero-trust model with respect to AI inference and external inputs.

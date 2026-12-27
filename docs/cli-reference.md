@@ -1,5 +1,7 @@
 # PROJECT AURA — Command Line & Verbs Reference
 
+> This page describes the earlier Windows prototype (`aura.py`), not the AURA operating system. See the [README](../README.md).
+
 A comprehensive reference for all Command Palette verbs, syntax, quick hotkeys, and behavioral options in **PROJECT AURA**.
 
 ---

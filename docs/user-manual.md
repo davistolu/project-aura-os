@@ -1,5 +1,7 @@
 # PROJECT AURA — Complete Operating System User Manual
 
+> This page describes the earlier Windows prototype (`aura.py`), not the AURA operating system. See the [README](../README.md).
+
 Welcome to **PROJECT AURA**, a modern personal computing platform designed for speed, deep hardware control, empirical Windows app compatibility, and an OS-native conversational intelligence engine: **DAVIS**.
 
 ---
