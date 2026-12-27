@@ -1,5 +1,7 @@
 # DAVIS Voice & Intelligence Runtime Documentation
 
+> This page describes the earlier Windows prototype (`aura.py`), not the AURA operating system. See the [README](../README.md).
+
 **DAVIS** (Dynamic Autonomous Virtual Intelligence System) is the built-in conversational AI assistant and runtime engine for **PROJECT AURA**.
 
 ---

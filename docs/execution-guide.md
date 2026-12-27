@@ -1,5 +1,7 @@
 # PROJECT AURA Execution and Deployment Guide
 
+> This page describes the earlier Windows prototype (`aura.py`), not the AURA operating system. See the [README](../README.md).
+
 This guide describes how to build, test, and run **PROJECT AURA** as a fully functional operating system across three deployment targets.
 
 ---

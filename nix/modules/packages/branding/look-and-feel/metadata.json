@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [{ "Name": "AURA" }],
+        "Category": "",
+        "Description": "The AURA desktop",
+        "Id": "org.aura.desktop",
+        "License": "MIT",
+        "Name": "AURA",
+        "Version": "1.0"
+    },
+    "X-Plasma-APIVersion": "2"
+}
